@@ -2,6 +2,60 @@
    IA — Inner Pages Shared Styles
    ============================================================ */
 
+/* ── CTA BANNER (shared — home + inner pages) ───────────────── */
+.cta-banner {
+  background: var(--clr-navy);
+  padding-block: var(--space-16);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.03) 0%, transparent 50%);
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__text h2 {
+  font-size: clamp(var(--fs-2xl), 3vw, var(--fs-4xl));
+  color: var(--clr-white);
+  margin-bottom: var(--space-2);
+}
+
+.cta-banner__text p {
+  color: rgba(255,255,255,0.6);
+  font-size: var(--fs-lg);
+}
+
+@media (max-width: 768px) {
+  .cta-banner__inner { flex-direction: column; text-align: center; }
+}
+
 /* ── COMPANY ────────────────────────────────────────────────── */
 .story-grid {
   display: grid;
@@ -18,7 +72,7 @@
 }
 
 .story-grid__visual {
-  background: linear-gradient(160deg, var(--clr-navy) 0%, var(--clr-navy-mid) 100%);
+  background: var(--clr-navy);
   border-radius: var(--radius-xl);
   padding: var(--space-10) var(--space-8);
   display: flex;
@@ -36,7 +90,7 @@
   right: -60px;
   width: 220px;
   height: 220px;
-  border: 1px solid rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(26, 82, 168, 0.08);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -48,7 +102,7 @@
   left: -30px;
   width: 140px;
   height: 140px;
-  border: 1px solid rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(26, 82, 168, 0.06);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -67,22 +121,22 @@
 }
 
 .story-stat:hover {
-  background: rgba(201, 168, 76, 0.08);
-  border-color: rgba(201, 168, 76, 0.2);
+  background: rgba(238, 244, 251, 0.12);
+  border-color: rgba(238, 244, 251, 0.25);
 }
 
 .story-stat__number {
   font-family: var(--ff-heading);
   font-size: var(--fs-4xl);
   font-weight: var(--fw-black);
-  color: var(--clr-gold);
+  color: var(--clr-white);
   min-width: 80px;
   line-height: 1;
 }
 
 .story-stat__label {
   font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.88);
   line-height: 1.4;
 }
 
@@ -98,7 +152,7 @@
   border-radius: var(--radius-lg);
   padding: var(--space-10);
   border: 1px solid var(--clr-gray-100);
-  border-top: 4px solid var(--clr-gold);
+  border-top: 4px solid var(--clr-navy);
   box-shadow: var(--shadow-sm);
   transition: var(--transition);
   position: relative;
@@ -113,12 +167,13 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: rgba(201, 168, 76, 0.06);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .mission-card:hover {
   box-shadow: var(--shadow-md);
   transform: translateY(-3px);
+  background: var(--clr-blue-light);
 }
 
 .mission-card h3 {
@@ -149,8 +204,8 @@
 }
 
 .value-card:hover {
-  border-color: rgba(201, 168, 76, 0.3);
-  background: rgba(201, 168, 76, 0.04);
+  border-color: rgba(26, 82, 168, 0.20);
+  background: rgba(255, 255, 255, 0.03);
   transform: translateY(-4px);
 }
 
@@ -158,7 +213,7 @@
   font-family: var(--ff-heading);
   font-size: var(--fs-3xl);
   font-weight: var(--fw-black);
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   opacity: 0.7;
   line-height: 1;
   margin-bottom: var(--space-3);
@@ -197,22 +252,22 @@
 .leader-card:hover {
   box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
-  border-color: rgba(201, 168, 76, 0.2);
+  border-color: rgba(26, 82, 168, 0.15);
 }
 
 .leader-card__avatar {
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-mid) 100%);
+  background: var(--clr-navy);
   display: grid;
   place-items: center;
   font-family: var(--ff-heading);
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   flex-shrink: 0;
-  border: 2px solid rgba(201, 168, 76, 0.25);
+  border: 2px solid rgba(26, 82, 168, 0.15);
   box-shadow: 0 4px 16px rgba(15, 27, 53, 0.15);
 }
 
@@ -224,7 +279,7 @@
 
 .leader-card__title {
   font-size: var(--fs-sm);
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   font-weight: var(--fw-semi);
   font-family: var(--ff-heading);
   margin-bottom: var(--space-3);
@@ -261,15 +316,16 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--clr-gold), transparent);
+  background: linear-gradient(90deg, var(--clr-navy), transparent);
   opacity: 0;
   transition: var(--transition);
 }
 
 .cert-item:hover {
-  border-color: rgba(201, 168, 76, 0.3);
+  border-color: rgba(26, 82, 168, 0.20);
   box-shadow: var(--shadow-gold);
   transform: translateY(-4px);
+  background: var(--clr-blue-light);
 }
 
 .cert-item:hover::before {
@@ -311,7 +367,7 @@
 }
 
 .client-logo:hover {
-  border-color: var(--clr-gold);
+  border-color: var(--clr-navy);
   color: var(--clr-navy);
 }
 
@@ -349,7 +405,7 @@
 .office-card:hover {
   box-shadow: var(--shadow-lg);
   transform: translateY(-3px);
-  border-color: rgba(201, 168, 76, 0.2);
+  border-color: rgba(26, 82, 168, 0.15);
 }
 
 .office-card__map {
@@ -386,7 +442,7 @@
 .office-detail svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: var(--clr-gold);
+  color: var(--clr-navy);
 }
 
 /* ── SERVICES PAGE ──────────────────────────────────────────── */
@@ -424,7 +480,7 @@
   font-weight: var(--fw-semi);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   margin-bottom: var(--space-4);
   display: block;
 }
@@ -472,7 +528,7 @@
 
 .service-visual {
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-mid) 100%);
+  background: var(--clr-navy);
   background-size: cover;
   background-position: center;
   aspect-ratio: 4/3;
@@ -494,7 +550,7 @@
 }
 
 .service-visual__icon {
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   opacity: 0.95;
   position: relative;
   z-index: 1;
@@ -553,7 +609,7 @@
 }
 
 .pub-filter.active {
-  border-color: var(--clr-gold);
+  border-color: var(--clr-navy);
   background: var(--clr-gold);
   color: var(--clr-navy);
 }
@@ -573,13 +629,19 @@
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: var(--transition);
+  transition: transform 0.28s cubic-bezier(0.4,0,0.2,1),
+              box-shadow 0.28s cubic-bezier(0.4,0,0.2,1),
+              border-color 0.28s ease;
 }
 
 .pub-item:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(15,27,53,0.13);
+  transform: translateY(-6px);
   border-left-color: var(--clr-navy);
+}
+
+.pub-item:hover .pub-item__title {
+  color: var(--clr-navy);
 }
 
 .pub-item__header {
@@ -654,8 +716,8 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: var(--clr-gold);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+  border-color: var(--clr-navy);
+  box-shadow: 0 0 0 3px rgba(26, 82, 168, 0.08);
 }
 
 .form-group textarea {
@@ -718,7 +780,7 @@
   border-radius: var(--radius-md);
   display: grid;
   place-items: center;
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   flex-shrink: 0;
 }
 
@@ -739,7 +801,7 @@
 }
 
 .contact-info-card__value a:hover {
-  color: var(--clr-gold);
+  color: var(--clr-navy);
 }
 
 /* ── CAREER ─────────────────────────────────────────────────── */
@@ -760,11 +822,11 @@
 .why-card__icon {
   width: 56px;
   height: 56px;
-  background: rgba(201, 168, 76, 0.12);
+  background: rgba(26, 82, 168, 0.08);
   border-radius: var(--radius-lg);
   display: grid;
   place-items: center;
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   margin: 0 auto var(--space-6);
 }
 
@@ -799,7 +861,7 @@
 }
 
 .position-item:hover {
-  border-color: var(--clr-gold);
+  border-color: var(--clr-navy);
   box-shadow: var(--shadow-gold);
 }
 

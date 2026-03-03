@@ -7,10 +7,18 @@
 
 /* ── DESIGN TOKENS ─────────────────────────────────────────── */
 :root {
-  --clr-navy: #0f1b35;
-  --clr-navy-mid: #1a2d50;
-  --clr-gold: #c9a84c;
-  --clr-gold-lt: #e8c96a;
+  /* Marka renkleri — Tasarım 1 paleti, açık royal blue */
+  --clr-navy: #1A52A8;
+  /* Ana royal blue — başlıklar, linkler */
+  --clr-navy-mid: #2060C0;
+  /* Orta mavi — hover & gradient */
+  --clr-navy-dark: #0E306E;
+  /* Footer & hero derin mavi */
+  --clr-blue-light: #EEF4FB;
+  /* Açık section arkaplanı */
+  /* Gold kaldırıldı — koyu zeminde beyaz, açık zeminde lacivert */
+  --clr-gold: #ffffff;
+  --clr-gold-lt: rgba(255, 255, 255, 0.85);
   --clr-white: #ffffff;
   --clr-off-white: #f7f8fa;
   --clr-gray-100: #f0f2f5;
@@ -63,14 +71,15 @@
   --shadow-md: 0 4px 16px rgba(0, 0, 0, .10);
   --shadow-lg: 0 10px 40px rgba(0, 0, 0, .15);
   --shadow-xl: 0 20px 60px rgba(0, 0, 0, .20);
-  --shadow-gold: 0 4px 20px rgba(201, 168, 76, .25);
+  --shadow-gold: 0 4px 20px rgba(26, 82, 168, .20);
+  --shadow-accent: 0 4px 20px rgba(26, 82, 168, .20);
 
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 
-  --nav-height: 80px;
+  --nav-height: 100px;
   --container-max: 1200px;
-  --container-pad: clamp(1rem, 5vw, 2rem);
+  --container-pad: clamp(1.5rem, 5vw, 2.5rem);
 }
 
 /* ── RESET ──────────────────────────────────────────────────── */
@@ -135,11 +144,17 @@ select {
 
 .section {
   padding-block: var(--space-24);
+  scroll-margin-top: calc(var(--nav-height) + 20px);
 }
 
 .section--dark {
-  background: var(--clr-navy);
+  background: var(--clr-navy-dark);
   color: var(--clr-white);
+}
+
+.section--dark .section-tag {
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.18em;
 }
 
 .section--gray {
@@ -166,7 +181,7 @@ h6 {
   font-weight: var(--fw-semi);
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   margin-bottom: var(--space-4);
 }
 
@@ -219,24 +234,39 @@ h6 {
 }
 
 .btn--primary {
-  background: var(--clr-gold);
-  color: var(--clr-navy);
+  background: var(--clr-navy);
+  color: var(--clr-white);
 }
 
 .btn--primary:hover {
-  background: var(--clr-gold-lt);
+  background: var(--clr-blue-light);
+  color: var(--clr-navy);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-gold);
+  box-shadow: 0 4px 20px rgba(26, 82, 168, 0.18);
+}
+
+/* Transparent nav'da CTA — beyaz kenarlıklı outline buton */
+.navbar.transparent .btn--primary {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  color: var(--clr-white);
+}
+
+.navbar.transparent .btn--primary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--clr-white);
+  box-shadow: none;
+  transform: translateY(-1px);
 }
 
 .btn--outline {
-  border: 2px solid var(--clr-gold);
-  color: var(--clr-gold);
+  border: 2px solid var(--clr-navy);
+  color: var(--clr-navy);
 }
 
 .btn--outline:hover {
-  background: var(--clr-gold);
-  color: var(--clr-navy);
+  background: var(--clr-navy);
+  color: var(--clr-white);
 }
 
 .btn--outline-white {
@@ -255,7 +285,8 @@ h6 {
 }
 
 .btn--ghost:hover {
-  color: var(--clr-gold);
+  color: var(--clr-navy);
+  background: var(--clr-blue-light);
 }
 
 .btn--ghost .btn-arrow {
@@ -274,14 +305,28 @@ h6 {
   right: 0;
   z-index: 1000;
   height: var(--nav-height);
-  transition: var(--transition);
+  overflow: visible;
+  /* logo navbarın yüksekliğini aşabilir */
+  /* Base: beyond transparent/scrolled JS states — default to white */
+  background: #ffffff;
+  box-shadow: 0 1px 0 var(--clr-gray-300);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
 }
 
+/* Hero üstünde — gerçekten şeffaf, koyu gradient ile arka plan */
+.navbar.transparent {
+  background: linear-gradient(to bottom,
+      rgba(8, 20, 55, 0.78) 0%,
+      rgba(8, 20, 55, 0.0) 100%);
+  box-shadow: none;
+}
+
+/* Scroll sonrası — beyaz, Tasarım 1 stili */
 .navbar.scrolled {
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 1px 0 var(--clr-gray-300);
+  box-shadow: 0 2px 16px rgba(26, 82, 168, 0.12);
 }
 
 .navbar__inner {
@@ -289,6 +334,7 @@ h6 {
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  overflow: visible;
 }
 
 .navbar__logo {
@@ -296,21 +342,22 @@ h6 {
   align-items: center;
   gap: var(--space-3);
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .navbar__logo-img {
-  height: 44px;
+  height: 120px;
+  /* navbardan taşar — çubuk yüksekliği değişmez */
   width: auto;
   object-fit: contain;
   display: block;
-  transition: opacity var(--transition);
+  transition: opacity var(--transition), filter 0.35s ease;
+  filter: none;
 }
 
-/* Transparent navbar: logo is readable on dark — no filter needed */
+/* Hero üstünde (koyu zemin) → logo beyaza döner */
 .navbar.transparent .navbar__logo-img {
-  filter: none;
-  /* Add slight drop-shadow so colored logo stands out on dark background */
-  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.45));
+  filter: brightness(0) invert(1);
 }
 
 .navbar__logo-mark {
@@ -374,18 +421,46 @@ h6 {
   transition: var(--transition);
 }
 
+/* Transparent (hero üstü): beyaz linkler, görünür */
 .navbar.transparent .navbar__link {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* Scrolled (beyaz nav): koyu navy linkler */
+.navbar.scrolled .navbar__link {
+  color: var(--clr-gray-700);
+}
+
+/* Hover & Active — transparent üstünde */
+.navbar.transparent .navbar__link:hover,
+.navbar.transparent .navbar__link.active {
   color: var(--clr-white);
 }
 
+/* Hover & Active — scrolled/beyaz nav üstünde (specificity eşleştirme) */
 .navbar__link:hover,
-.navbar__link.active {
-  color: var(--clr-gold);
+.navbar__link.active,
+.navbar.scrolled .navbar__link:hover,
+.navbar.scrolled .navbar__link.active {
+  color: var(--clr-navy);
 }
 
-.navbar.transparent .navbar__link:hover,
-.navbar.transparent .navbar__link.active {
-  color: var(--clr-gold);
+/* Aktif çizgi — beyaz nav (navy) */
+.navbar__link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: var(--clr-navy);
+  border-radius: 2px;
+}
+
+/* Aktif çizgi — transparent nav (beyaz) */
+.navbar.transparent .navbar__link.active::after {
+  background: var(--clr-white);
 }
 
 /* Dropdown */
@@ -432,7 +507,7 @@ h6 {
 
 .dropdown__link:hover {
   background: var(--clr-gray-100);
-  color: var(--clr-gold);
+  color: var(--clr-navy);
   padding-left: calc(var(--space-4) + 4px);
 }
 
@@ -449,8 +524,10 @@ h6 {
   background: var(--clr-gray-100);
   border-radius: var(--radius-full);
   padding: 3px;
+  transition: background var(--transition);
 }
 
+/* Transparent nav'da lang-toggle koyu arka plan */
 .navbar.transparent .lang-toggle {
   background: rgba(255, 255, 255, 0.15);
 }
@@ -466,17 +543,19 @@ h6 {
   transition: var(--transition);
 }
 
-.lang-btn.active {
-  background: var(--clr-gold);
-  color: var(--clr-navy);
+.navbar.transparent .lang-btn {
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.navbar.transparent .lang-btn {
+.lang-btn.active {
+  background: var(--clr-navy);
   color: var(--clr-white);
 }
 
+/* Transparent nav aktif lang butonu — beyaz */
 .navbar.transparent .lang-btn.active {
-  color: var(--clr-navy);
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--clr-white);
 }
 
 /* Mobile */
@@ -496,9 +575,11 @@ h6 {
   transition: var(--transition);
 }
 
+/* Transparent nav'da hamburger çizgileri beyaz */
 .navbar.transparent .navbar__hamburger span {
   background: var(--clr-white);
 }
+
 
 .navbar__hamburger.open span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
@@ -513,31 +594,43 @@ h6 {
 }
 
 .mobile-menu {
-  display: none;
+  display: flex;
   position: fixed;
-  top: var(--nav-height);
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--clr-white);
+  background: var(--clr-navy);
   overflow-y: auto;
-  padding: var(--space-6) var(--container-pad);
-  z-index: 999;
+  padding: calc(var(--nav-height) + var(--space-8)) var(--container-pad) var(--space-8);
+  z-index: 998;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .mobile-menu.open {
-  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .mobile-menu__link {
   font-family: var(--ff-heading);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-medium);
-  color: var(--clr-gray-700);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--clr-gray-100);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: rgba(255, 255, 255, 0.75);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.2s, padding-left 0.2s;
+}
+
+.mobile-menu__link:hover {
+  color: var(--clr-gold);
+  padding-left: var(--space-3);
 }
 
 .mobile-menu__sub {
@@ -553,9 +646,14 @@ h6 {
 
 /* ── FOOTER ─────────────────────────────────────────────────── */
 .footer {
-  background: var(--clr-navy);
+  background: var(--clr-navy-dark);
   color: rgba(255, 255, 255, 0.7);
   padding-top: var(--space-20);
+}
+
+/* Footer logosu koyu zeminde — doğrudan beyaz PNG kullanıyoruz */
+.footer__logo-img {
+  opacity: 0.92;
 }
 
 .footer__grid {
@@ -671,7 +769,7 @@ h6 {
 .page-hero {
   padding-top: calc(var(--nav-height) + var(--space-16));
   padding-bottom: var(--space-16);
-  background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-mid) 100%);
+  background: var(--clr-navy);
   position: relative;
   overflow: hidden;
 }
@@ -681,8 +779,8 @@ h6 {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 80% 40%, rgba(201, 168, 76, 0.10) 0%, transparent 55%),
-    radial-gradient(ellipse at 10% 80%, rgba(201, 168, 76, 0.05) 0%, transparent 40%);
+    radial-gradient(ellipse at 80% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
 }
 
 /* Decorative circles */
@@ -694,9 +792,9 @@ h6 {
   transform: translateY(-50%);
   width: 280px;
   height: 280px;
-  border: 1px solid rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 50%;
-  box-shadow: 0 0 0 50px rgba(201, 168, 76, 0.04);
+  box-shadow: 0 0 0 50px rgba(255, 255, 255, 0.03);
   pointer-events: none;
   z-index: 0;
 }
@@ -762,11 +860,12 @@ h6 {
 }
 
 /* ── DIVIDER ────────────────────────────────────────────────── */
-.gold-line {
+.gold-line,
+.accent-line {
   display: block;
   width: 48px;
   height: 3px;
-  background: var(--clr-gold);
+  background: var(--clr-navy);
   border-radius: 2px;
   margin-top: var(--space-4);
   margin-bottom: var(--space-6);
@@ -777,24 +876,63 @@ h6 {
   position: fixed;
   bottom: var(--space-6);
   right: var(--space-6);
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   background: #25D366;
   border-radius: var(--radius-full);
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
   z-index: 900;
-  transition: var(--transition);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float::before {
+  content: 'WhatsApp';
+  position: absolute;
+  right: calc(100% + 10px);
+  background: #111827;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.whatsapp-float:hover::before {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45);
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
 }
 
 .whatsapp-float svg {
   color: white;
+}
+
+/* ── SAYFA GEÇİŞ ANİMASYONU ─────────────────────────────────── */
+/* body'ye transform uygulamak position:fixed navbar'ı kırar —
+   sadece opacity animasyonu kullanıyoruz */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  animation: pageIn 0.3s ease both;
 }
 
 /* ── SCROLL REVEAL ──────────────────────────────────────────── */
@@ -873,7 +1011,11 @@ h6 {
 
 @media (max-width: 768px) {
   :root {
-    --nav-height: 64px;
+    --nav-height: 68px;
+  }
+
+  .navbar__logo-img {
+    height: 64px;
   }
 
   .navbar__nav,

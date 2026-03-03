@@ -12,14 +12,14 @@ const TRANSLATIONS = {
       tax: "Vergi Hizmetleri", paralegal: "Paralegal",
       publications: "Yayınlar", guidance: "Rehberler",
       articles: "Makaleler", memorandums: "Muhtıralar",
-      rfp: "Teklif Al", career: "Kariyer", contact: "İletişim"
+      rfp: "Bize Danışın", career: "Kariyer", contact: "İletişim"
     },
     breadcrumb: { home: "Ana Sayfa" },
     hero: {
       tag: "Muhasebe · Bordro · Vergi · Paralegal",
-      title1: "Sadece Muhasebeci", title2: "Değil.",
+      title1: "Sadece Mali Müşavir", title2: "Değil.",
       subtitle: "2004'ten bu yana yerelde derinlik, uluslararasında güç ile işletmenizin her adımında yanındayız.",
-      cta_primary: "Hizmetlerimizi İnceleyin", cta_secondary: "Teklif Alın",
+      cta_primary: "Hizmetlerimizi İnceleyin", cta_secondary: "Bize Danışın",
       stat1_value: "20+", stat1_label: "Uzman Personel",
       stat2_value: "20", stat2_label: "Yıllık Deneyim",
       stat3_value: "4", stat3_label: "Ana Hizmet Alanı",
@@ -61,9 +61,9 @@ const TRANSLATIONS = {
       guidance: "Rehber", memorandum: "Muhtıra", article: "Makale"
     },
     cta_banner: {
-      title: "Projeniz için Teklif Alın",
+      title: "Projeniz İçin Bize Danışın",
       subtitle: "İhtiyaçlarınızı paylaşın, size özel çözümlerimizi anlatalım.",
-      btn: "Teklif Talebi Gönderin"
+      btn: "Bize Danışın"
     },
     footer: {
       desc: "2004'ten bu yana muhasebe, bordro, vergi ve paralegal alanlarında kurumsal ve uluslararası müşterilere profesyonel hizmet.",
@@ -135,7 +135,7 @@ const TRANSLATIONS = {
       paralegal_tag: "04 — Paralegal", paralegal_title: "Paralegal Hizmetler",
       paralegal_desc: "Şirket kuruluşundan hukuki uyum denetimine, yabancı yatırımcı danışmanlığından yasal belge hazırlığına kadar kapsamlı paralegal destek.",
       paralegal_items: ["Şirket kuruluş işlemleri", "Ticaret Hukuku danışmanlığı", "Yabancı yatırımcı danışmanlığı", "Sözleşme inceleme ve hazırlığı", "Yönetim kurulu üyeliği hizmetleri", "Genel kurul ve yasal bildirim yönetimi"],
-      cta: "Teklif Alın",
+      cta: "Bize Danışın",
       rfp_all_services: "Tüm Hizmetler"
     },
     publications: {
@@ -151,13 +151,13 @@ const TRANSLATIONS = {
       pub6_title: "Yabancı Yatırımcılar için Türkiye Rehberi", pub6_desc: "Türkiye'de şirket kurmak isteyen yabancı yatırımcılar için kapsamlı adım adım rehber: hukuki yapı seçimi, vergi yükümlülükleri ve pratik ipuçları."
     },
     rfp: {
-      tag: "Teklif Talebi", title: "Size Özel Çözümler",
+      tag: "Bize Danışın", title: "Size Özel Çözümler",
       subtitle: "İhtiyaçlarınızı paylaşın, en kısa sürede size özel bir teklif hazırlayalım.",
       name: "Ad Soyad *", company: "Şirket Adı *", email: "E-posta *", phone: "Telefon",
       service: "İlgilendiğiniz Hizmet *", service_select: "Hizmet seçin...",
       message: "Detaylı Açıklama *",
       message_placeholder: "İhtiyaçlarınızı, şirket büyüklüğünüzü ve beklentilerinizi kısaca belirtin...",
-      submit: "Teklif Talebi Gönder",
+      submit: "Bize Danışın",
       success: "Talebiniz alındı! En kısa sürede sizi arayacağız.",
       privacy_note: "Bilgileriniz gizli tutulur ve üçüncü taraflarla paylaşılmaz.",
       all_services: "Tüm Hizmetler"
@@ -200,14 +200,14 @@ const TRANSLATIONS = {
       tax: "Tax Services", paralegal: "Paralegal",
       publications: "Publications", guidance: "Guidance",
       articles: "Articles", memorandums: "Memorandums",
-      rfp: "Get a Quote", career: "Career", contact: "Contact"
+      rfp: "Consult Us", career: "Career", contact: "Contact"
     },
     breadcrumb: { home: "Home" },
     hero: {
       tag: "Accounting · Payroll · Tax · Paralegal",
       title1: "More Than", title2: "Accountants.",
       subtitle: "Since 2004, we combine local expertise with international depth to support your business at every step.",
-      cta_primary: "Explore Our Services", cta_secondary: "Request a Proposal",
+      cta_primary: "Explore Our Services", cta_secondary: "Consult Us",
       stat1_value: "20+", stat1_label: "Expert Staff",
       stat2_value: "20", stat2_label: "Years of Experience",
       stat3_value: "4", stat3_label: "Core Service Areas",
@@ -248,9 +248,9 @@ const TRANSLATIONS = {
       guidance: "Guidance", memorandum: "Memorandum", article: "Article"
     },
     cta_banner: {
-      title: "Request a Proposal for Your Project",
+      title: "Consult Us for Your Project",
       subtitle: "Share your needs and let us present tailored solutions.",
-      btn: "Submit a Request"
+      btn: "Consult Us"
     },
     footer: {
       desc: "Since 2004, delivering professional accounting, payroll, tax and paralegal services to corporate and international clients.",
@@ -320,7 +320,7 @@ const TRANSLATIONS = {
       paralegal_tag: "04 — Paralegal", paralegal_title: "Paralegal Services",
       paralegal_desc: "Comprehensive paralegal support from company formation and legal compliance to foreign investor advisory and legal document preparation.",
       paralegal_items: ["Company formation procedures", "Commercial Law advisory", "Foreign investor advisory", "Contract review and preparation", "Board membership services", "General meeting and legal notification management"],
-      cta: "Request a Proposal",
+      cta: "Consult Us",
       rfp_all_services: "All Services"
     },
     publications: {
@@ -336,13 +336,13 @@ const TRANSLATIONS = {
       pub6_title: "Turkey Guide for Foreign Investors", pub6_desc: "A comprehensive step-by-step guide for foreign investors looking to establish a company in Turkey: legal structure selection, tax obligations and practical tips."
     },
     rfp: {
-      tag: "Request for Proposal", title: "Tailored Solutions for You",
+      tag: "Consult Us", title: "Tailored Solutions for You",
       subtitle: "Share your needs and we will prepare a custom proposal as soon as possible.",
       name: "Full Name *", company: "Company Name *", email: "E-mail *", phone: "Phone",
       service: "Service of Interest *", service_select: "Select a service...",
       message: "Detailed Description *",
       message_placeholder: "Briefly describe your needs, company size and expectations...",
-      submit: "Submit Request for Proposal",
+      submit: "Consult Us",
       success: "Your request has been received! We will contact you shortly.",
       privacy_note: "Your information is kept confidential and not shared with third parties.",
       all_services: "All Services"

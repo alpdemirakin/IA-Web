@@ -14,7 +14,8 @@
   <header class="navbar scrolled">
     <div class="container navbar__inner">
       <a href="../index.html" class="navbar__logo">
-        <img src="../assets/img/logo.png" alt="IA Independent Accountants &amp; Advisors" class="navbar__logo-img" />
+        <img src="../assets/img/logo-horizontal.png" alt="IA Independent Accountants &amp; Advisors"
+          class="navbar__logo-img" />
       </a>
       <nav class="navbar__nav">
         <div class="navbar__item">
@@ -256,8 +257,8 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <img src="../assets/img/logo.png" alt="IA"
-            style="height:44px;width:auto;object-fit:contain;margin-bottom:var(--space-4);" />
+          <img src="../assets/img/logo-horizontal-white.png" alt="IA"
+            style="height:60px;width:auto;object-fit:contain;margin-bottom:var(--space-4);" />
           <p data-i18n="footer.desc"></p>
         </div>
         <div class="footer__col">
@@ -289,6 +290,22 @@
               </svg></span>
             <a href="tel:+903124469205" class="footer__link" data-i18n="footer.phone"></a>
           </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg></span>
+            <a href="mailto:oznur.ozturk@ia.com.tr" class="footer__link" data-i18n="footer.email"></a>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg></span>
+            <span class="footer__link" data-i18n="footer.address_value"></span>
+          </div>
         </div>
       </div>
       <div class="footer__bottom">
@@ -310,6 +327,52 @@
 
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/main.js?v=2"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.querySelector('[data-form="contact"]');
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const btn = form.querySelector('[type="submit"]');
+        const success = form.querySelector('.form-success');
+        const lang = localStorage.getItem('ia_lang') || 'tr';
+
+        // Basic validation
+        const name = form.querySelector('#c-name').value.trim();
+        const email = form.querySelector('#c-email').value.trim();
+        const phone = form.querySelector('#c-phone').value.trim();
+        const subject = form.querySelector('#c-subject').value.trim();
+        const message = form.querySelector('#c-message').value.trim();
+        if (!name || !email || !message) return;
+
+        btn.disabled = true;
+        btn.textContent = lang === 'en' ? 'Sending…' : 'Gönderiliyor…';
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, phone, subject, message }),
+          });
+          if (!res.ok) throw new Error('server error');
+
+          form.reset();
+          success.style.display = 'block';
+          setTimeout(() => { success.style.display = 'none'; }, 6000);
+        } catch {
+          alert(lang === 'en'
+            ? 'Could not send message. Please try again or contact us by email.'
+            : 'Mesaj gönderilemedi. Lütfen tekrar deneyin veya e-posta ile ulaşın.');
+        } finally {
+          btn.disabled = false;
+          // Restore button label from i18n
+          if (window.applyI18n) applyI18n();
+          else btn.textContent = lang === 'en' ? 'Send Message' : 'Mesaj Gönder';
+        }
+      });
+    });
+  </script>
 </body>
 
 </html>

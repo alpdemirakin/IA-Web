@@ -15,7 +15,7 @@
     "guidance": "Rehberler",
     "articles": "Makaleler",
     "memorandums": "Muhtıralar",
-    "rfp": "Teklif Al",
+    "rfp": "Bize Danışın",
     "career": "Kariyer",
     "contact": "İletişim"
   },
@@ -24,11 +24,11 @@
   },
   "hero": {
     "tag": "Muhasebe · Bordro · Vergi · Paralegal",
-    "title1": "Sadece Muhasebeci",
+    "title1": "Sadece Mali Müşavir",
     "title2": "Değil.",
     "subtitle": "2004'ten bu yana yerelde derinlik, uluslararasında güç ile işletmenizin her adımında yanındayız.",
     "cta_primary": "Hizmetlerimizi İnceleyin",
-    "cta_secondary": "Teklif Alın",
+    "cta_secondary": "Bize Danışın",
     "stat1_value": "20+",
     "stat1_label": "Uzman Personel",
     "stat2_value": "20",
@@ -89,9 +89,9 @@
     "article": "Makale"
   },
   "cta_banner": {
-    "title": "Projeniz için Teklif Alın",
+    "title": "Projeniz İçin Bize Danışın",
     "subtitle": "İhtiyaçlarınızı paylaşın, size özel çözümlerimizi anlatalım.",
-    "btn": "Teklif Talebi Gönderin"
+    "btn": "Bize Danışın"
   },
   "footer": {
     "desc": "2004'ten bu yana muhasebe, bordro, vergi ve paralegal alanlarında kurumsal ve uluslararası müşterilere profesyonel hizmet.",
@@ -234,7 +234,7 @@
       "Yönetim kurulu üyeliği hizmetleri",
       "Genel kurul ve yasal bildirim yönetimi"
     ],
-    "cta": "Teklif Alın",
+    "cta": "Bize Danışın",
     "rfp_all_services": "Tüm Hizmetler"
   },
   "publications": {
@@ -264,7 +264,7 @@
     "pub6_desc": "Türkiye'de şirket kurmak isteyen yabancı yatırımcılar için kapsamlı adım adım rehber: hukuki yapı seçimi, vergi yükümlülükleri ve pratik ipuçları."
   },
   "rfp": {
-    "tag": "Teklif Talebi",
+    "tag": "Bize Danışın",
     "title": "Size Özel Çözümler",
     "subtitle": "İhtiyaçlarınızı paylaşın, en kısa sürede size özel bir teklif hazırlayalım.",
     "name": "Ad Soyad *",
@@ -275,7 +275,7 @@
     "service_select": "Hizmet seçin...",
     "message": "Detaylı Açıklama *",
     "message_placeholder": "İhtiyaçlarınızı, şirket büyüklüğünüzü ve beklentilerinizi kısaca belirtin...",
-    "submit": "Teklif Talebi Gönder",
+    "submit": "Bize Danışın",
     "success": "Talebiniz alındı! En kısa sürede sizi arayacağız.",
     "privacy_note": "Bilgileriniz gizli tutulur ve üçüncü taraflarla paylaşılmaz.",
     "all_services": "Tüm Hizmetler"

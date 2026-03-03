@@ -15,7 +15,7 @@
     "guidance": "Guidance",
     "articles": "Articles",
     "memorandums": "Memorandums",
-    "rfp": "Get a Quote",
+    "rfp": "Consult Us",
     "career": "Career",
     "contact": "Contact"
   },
@@ -28,7 +28,7 @@
     "title2": "Accountants.",
     "subtitle": "Since 2004, we combine local expertise with international depth to support your business at every step.",
     "cta_primary": "Explore Our Services",
-    "cta_secondary": "Request a Proposal",
+    "cta_secondary": "Consult Us",
     "stat1_value": "20+",
     "stat1_label": "Expert Staff",
     "stat2_value": "20",
@@ -89,9 +89,9 @@
     "article": "Article"
   },
   "cta_banner": {
-    "title": "Request a Proposal for Your Project",
+    "title": "Consult Us for Your Project",
     "subtitle": "Share your needs and let us present tailored solutions.",
-    "btn": "Submit a Request"
+    "btn": "Consult Us"
   },
   "footer": {
     "desc": "Since 2004, delivering professional accounting, payroll, tax and paralegal services to corporate and international clients.",
@@ -234,7 +234,7 @@
       "Board membership services",
       "General meeting and legal notification management"
     ],
-    "cta": "Request a Proposal",
+    "cta": "Consult Us",
     "rfp_all_services": "All Services"
   },
   "publications": {
@@ -264,7 +264,7 @@
     "pub6_desc": "A comprehensive step-by-step guide for foreign investors looking to establish a company in Turkey: legal structure selection, tax obligations and practical tips."
   },
   "rfp": {
-    "tag": "Request for Proposal",
+    "tag": "Consult Us",
     "title": "Tailored Solutions for You",
     "subtitle": "Share your needs and we will prepare a custom proposal as soon as possible.",
     "name": "Full Name *",
@@ -275,7 +275,7 @@
     "service_select": "Select a service...",
     "message": "Detailed Description *",
     "message_placeholder": "Briefly describe your needs, company size and expectations...",
-    "submit": "Submit Request for Proposal",
+    "submit": "Consult Us",
     "success": "Your request has been received! We will contact you shortly.",
     "privacy_note": "Your information is kept confidential and not shared with third parties.",
     "all_services": "All Services"
